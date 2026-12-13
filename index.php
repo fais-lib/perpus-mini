@@ -28,6 +28,7 @@ $hasil = mysqli_query($koneksi, $query);
                     <th>Nomor Panggil (DDC)</th>
                     <th>Judul Buku</th>
                     <th>Penulis</th>
+                    <th>Aksi</th>
                 </tr>
 
                 <?php 
@@ -41,6 +42,13 @@ $hasil = mysqli_query($koneksi, $query);
                     <td><?php echo htmlspecialchars($buku['no_panggil']); ?></td>
                     <td><?php echo htmlspecialchars($buku['judul']); ?></td>
                     <td><?php echo htmlspecialchars($buku['penulis']); ?></td>
+                    <td>
+                        <a href="hapus.php?id=<?php echo $buku['id_buku']; ?>" 
+                            onclick="return confirm('Yakin ingin menghapus buku <?php echo htmlspecialchars($buku['judul']); ?>?');"
+                            style="color: #dc2626; font-weight: bold; text-decoration: none;">
+                            Hapus
+                        </a>
+                    </td>
                 </tr>
                 <?php endwhile; ?>
             </table>

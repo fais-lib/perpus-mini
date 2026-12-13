@@ -1,3 +1,31 @@
+<?php 
+
+require 'koneksi.php';
+
+if (isset($_POST['simpan'])) {
+    $no_panggil     = mysqli_real_escape_string($koneksi, $_POST['no_panggil']);
+    $judul          = mysqli_real_escape_string($koneksi, $_POST['judul']);
+    $penulis        = mysqli_real_escape_string($koneksi, $_POST['penulis']);
+    $tahun_terbit   = (int) $_POST['tahun'];
+    $kategori       = mysqli_real_escape_string($koneksi, $_POST['kategori']);
+    $tanggal_masuk  = mysqli_real_escape_string($koneksi, $_POST['tanggal_masuk']);
+    $sinopsis       = mysqli_real_escape_string($koneksi, $_POST['sinopsis']);
+
+    $query = "INSERT INTO tb_buku (no_panggil, judul, penulis, tahun_terbit, kategori, tanggal_masuk, sinopsis) VALUES ('$no_panggil', '$judul', '$penulis', '$tahun_terbit', '$kategori', '$tanggal_masuk', '$sinopsis')";
+
+    if (mysqli_query($koneksi, $query)) {
+        echo "<script>
+                alert('Koleksi buku berhasil ditambahkan!');
+                window.location.href = 'index.php';
+              </script>";
+        exit;
+    } else {
+        $error = "Gagal menyimpan data: " . mysqli_error($koneksi);
+    }
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +40,9 @@
     <main>
         <h1>📝 Input Koleksi Buku Baru</h1>
 
+        <?php if (isset($error)) : ?>
+            <p style="color: red; font-weight: bold;"><?php echo $error; ?></p>
+        <?php endif; ?>
         <form action="" method="POST">
 
         <p>
@@ -20,8 +51,18 @@
         </p>
 
         <p>
+            <label>Penulis</label><br>
+            <input type="text" name="penulis" placeholder="Masukkan nama penulis..." required>
+        </p>
+
+        <p>
+            <label>No Panggil (DDC)</label><br>
+            <input type="text" name="no_panggil" required>
+        </p>
+
+        <p>
             <label>Tahun Terbit:</label><br>
-            <input type="number" name="tahun" min="1900" max="2026" required>
+            <input type="number" name="tahun" min="1900" max="2026">
         </p>
 
         <p>
@@ -43,12 +84,7 @@
             <textarea name="sinopsis" rows="4" cols="35" placeholder="Tulis ringkasan isi buku..."></textarea>
         </p>
 
-        <P>
-            <label>Sandi Pustakawan:</label><br>
-            <input type="password" name="sandi_petugas">
-        </P>
-
-        <button type="submit">Simpan Koleksi</button>
+        <button type="submit" name="simpan">Simpan Koleksi</button>
         </form>
     </main>
 
