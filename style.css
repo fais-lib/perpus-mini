@@ -1,34 +1,49 @@
+/* =========================================================
+   MATERI 1 & 5: PENGATURAN DASAR HALAMAN & LAYOUT TERPUSAT
+   ========================================================= */
 body {
   font-family: Arial, sans-serif;
   background-color: #f4f6f9;
   color: #333333;
-  max-width: 1000px;
-  margin: 20px auto;
-  padding: 0 15px;
+  max-width: 1000px;   /* Membatasi lebar maksimal agar rapi di layar lebar */
+  margin: 20px auto;   /* Atas-bawah 20px, kiri-kanan otomatis rata tengah */
+  padding: 0 15px;     /* Jarak aman tepi layar */
 }
 
+h1 {
+  color: #2154df;
+}
+
+/* =========================================================
+   MATERI 2, 3, & 7: MENU NAVIGASI HORIZONTAL & STICKY
+   ========================================================= */
 .menu-utama {
-  background-color: #4c7af8;
+  background-color: #2154df;
   color: #ffffff;
   padding: 15px 20px;
   border-radius: 10px;
   margin-bottom: 20px;
+  /* Membuat menu menempel di atas layar saat halaman digulir */
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
 }
 
 .menu-utama ul {
-  list-style-type: none;
+  list-style-type: none; /* Menghilangkan bullet point */
   margin: 0;
   padding: 0;
 }
 
 .menu-utama li {
-  display: inline-block;
+  display: inline-block; /* Menyusun menu berjejer ke samping */
   margin-right: 20px;
 }
 
 .menu-utama a {
   color: #ffffff;
-  text-decoration: none;
+  text-decoration: none; /* Menghilangkan garis bawah link */
   font-weight: bold;
   font-size: 16px;
 }
@@ -38,8 +53,12 @@ body {
   text-decoration: underline;
 }
 
-h1 {
-  color: #4c7af8;
+/* =========================================================
+   MATERI 2 & 5: KOTAK INFORMASI & FLEXBOX (info.html)
+   ========================================================= */
+.wadah-info {
+  display: flex;       /* Menyejajarkan kotak info ke samping */
+  gap: 20px;           /* Jarak pemisah antar kotak */
 }
 
 .kotak-info {
@@ -50,14 +69,28 @@ h1 {
   margin-bottom: 20px;
 }
 
+.wadah-info .kotak-info {
+  flex: 1;             /* Membagi lebar kedua kotak sama rata */
+  margin-bottom: 0;
+}
+
+/* Selector ID (#) khusus untuk kotak prosedur peminjaman */
 #prosedur-pinjam {
   border-left: 6px solid #2563eb;
 }
 
+/* =========================================================
+   MATERI 4 & 8: TABEL KOLEKSI & RESPONSIVE OVERFLOW (index.html)
+   ========================================================= */
+.wadah-tabel {
+  width: 100%;
+  overflow-x: auto;    /* Scroll geser samping khusus tabel di layar HP */
+  border-radius: 8px;
+}
+
 table {
   width: 100%;
-  border-collapse: collapse;
-  border-color: #93c5fd;
+  border-collapse: collapse; /* Menggabungkan garis tepi ganda tabel */
   background-color: #ffffff;
   margin-top: 15px;
 }
@@ -69,17 +102,13 @@ th, td {
 }
 
 th {
-  background-color: #4c7af8;
+  background-color: #2154df;
   color: #ffffff;
 }
 
+/* Mengecilkan kolom ke-1 (No) dan ke-2 (Sampul) agar pas dengan isinya */
 th:nth-child(1),
-td:nth-child(1) {
-  width: 1px;
-  text-align: center;
-  padding: 8px 12px;
-}
-
+td:nth-child(1),
 th:nth-child(2),
 td:nth-child(2) {
   width: 1px;
@@ -87,13 +116,15 @@ td:nth-child(2) {
   padding: 8px 12px;
 }
 
+/* Merapikan gambar sampul buku di dalam sel tabel */
 td img {
   display: block;
   margin: 0 auto;
   border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+/* Efek baris belang (zebra-striping) dan sorotan kursor */
 tr:nth-child(even) {
   background-color: #f8fafc;
 }
@@ -102,6 +133,9 @@ tr:hover {
   background-color: #e2e8f0;
 }
 
+/* =========================================================
+   MATERI 4: FORMULIR INPUT BUKU (tambah_buku.html)
+   ========================================================= */
 form {
   background-color: #ffffff;
   padding: 25px;
@@ -110,12 +144,11 @@ form {
   max-width: 600px;
 }
 
-
 input[type="text"],
 input[type="number"],
 input[type="date"],
 input[type="password"],
-select, 
+select,
 textarea {
   width: 100%;
   padding: 10px;
@@ -123,44 +156,37 @@ textarea {
   margin-bottom: 15px;
   border: 1px solid #94a3b8;
   border-radius: 6px;
-  box-sizing: border-box;
+  box-sizing: border-box; /* Menjaga ukuran kotak tidak meluber saat diberi padding */
   background-color: #ffffff;
   color: #333333;
 }
 
 button,
 input[type="submit"] {
-    background-color: #2563eb;
-    color: #ffffff;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 button:hover,
 input[type="submit"]:hover {
-    background-color: #1d4ed8;
+  background-color: #1d4ed8;
 }
 
-.wadah-info {
-  display: flex;
-  gap: 20px;
-}
-
-.wadah-info .kotak-info {
-  flex: 1;
-  margin-bottom: 0;
-}
-
-@media(max-width: 768px) {
+/* =========================================================
+   MATERI 6: RESPONSIVE DESIGN UNTUK LAYAR HP (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
   .wadah-info {
-    flex-direction: column;
+    flex-direction: column; /* Kotak info kembali menumpuk ke bawah */
   }
 
-  .menu-utamali {
-    display: block;
+  .menu-utama li {
+    display: block;         /* Menu navigasi tersusun vertikal di HP */
     margin-bottom: 10px;
   }
 }
